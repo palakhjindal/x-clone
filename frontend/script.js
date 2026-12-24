@@ -1,7 +1,3 @@
-// ================= X clone frontend =================
-// All data now comes from the Express backend (/api/...).
-// The browser only remembers WHO is logged in (their user id in localStorage).
-
 let currentUser = null;
 let homeHTML = document.getElementById("view").innerHTML; // the Home page layout from index.html
 let currentTab = "foryou";
@@ -12,9 +8,6 @@ const navitems = document.querySelectorAll(".nav-item");
 const leftSidebar = document.getElementById("leftsidebar");
 const rightSidebar = document.getElementById("rightsidebar");
 
-// ---------------- Helpers ----------------
-
-// Calls the backend. Sends the logged-in user's id in the x-user-id header.
 async function api(method, path, body) {
     const headers = { "Content-Type": "application/json" };
     const userId = localStorage.getItem("currentUserId");
@@ -32,9 +25,6 @@ async function api(method, path, body) {
     }
     return data;
 }
-
-// Makes user text safe before putting it inside innerHTML.
-// Without this, someone could post <img src=x onerror=alert(1)> and run code (XSS).
 function escapeHTML(text) {
     return String(text)
         .replace(/&/g, "&amp;")
@@ -44,7 +34,6 @@ function escapeHTML(text) {
         .replace(/'/g, "&#39;");
 }
 
-// Escapes the text, then turns #hashtags and @mentions into links
 function formatText(text) {
     return escapeHTML(text)
         .replace(/#(\w+)/g, '<a href="#/explore?q=%23$1">#$1</a>')
@@ -62,8 +51,7 @@ function timeAgo(dateString) {
 function initials(name) {
     return (name || "?").slice(0, 2).toUpperCase();
 }
-
-// HTML for one post (same classes as the original design)
+)
 function postHTML(post) {
     const mine = post.author.id === currentUser.id;
     return `
@@ -94,11 +82,8 @@ function showPosts(container, posts, emptyMessage) {
     }
     container.innerHTML = posts.map(postHTML).join("");
 }
-
-// ---------------- Router ----------------
-
 async function render() {
-    // Check who is logged in (asks the backend, so a refresh keeps you logged in)
+    
     if (!currentUser && localStorage.getItem("currentUserId")) {
         try {
             const data = await api("GET", "/auth/me");
@@ -138,7 +123,6 @@ async function render() {
                 <input type="text" id="grok-input" placeholder="Ask anything">
                 <button id="grok-button">Ask</button>
             </div>`;
-        // Grok AI is Stage 4 (optional), so the box only shows a message for now
         function askGrok() {
             alert("Grok is coming soon!");
         }
@@ -169,9 +153,6 @@ function updateUserPill() {
     document.getElementById("pill-name").textContent = currentUser.name;
     document.getElementById("pill-handle").textContent = "@" + currentUser.handle;
 }
-
-// ---------------- Home ----------------
-
 function showHome() {
     view.innerHTML = homeHTML;
     setupComposer();
@@ -190,8 +171,6 @@ async function loadFeed() {
     const newPostsButton = document.getElementById("new-posts");
     if (newPostsButton) newPostsButton.remove();
 }
-
-// Every 20 seconds, check for new posts and show a "Show N new posts" button
 setInterval(async function () {
     const container = document.getElementById("posts-container");
     const onHome = location.hash === "" || location.hash === "#/home";
@@ -256,9 +235,6 @@ function setupComposer() {
         }
     });
 }
-
-// One click listener for a whole list of posts ("event delegation").
-// It works out which button was clicked and calls the right API.
 function setupPostActions(container, afterChange) {
     container.addEventListener("click", async function (event) {
         if (event.target.closest("a")) return; // links (@handle, #tag) work by themselves
@@ -288,7 +264,6 @@ function setupPostActions(container, afterChange) {
                 post.remove();
                 if (afterChange) afterChange();
             } else {
-                // Reply button or anywhere else on the post opens the thread
                 location.hash = "#/post/" + postId;
             }
         } catch (error) {
@@ -296,8 +271,6 @@ function setupPostActions(container, afterChange) {
         }
     });
 }
-
-// The Post button in the sidebar takes you to the composer
 document.querySelector(".post-btn").addEventListener("click", function () {
     if (location.hash !== "#/home") {
         location.hash = "#/home";
@@ -307,8 +280,6 @@ document.querySelector(".post-btn").addEventListener("click", function () {
         if (box) box.focus();
     }, 100);
 });
-
-// ---------------- Thread (post + replies) ----------------
 
 async function showThread(postId) {
     view.innerHTML = "<h2>Thread</h2><p class='head'>Loading…</p>";
@@ -341,8 +312,6 @@ async function showThread(postId) {
             <div id="replies-list"></div>
         </div>
     </div>`;
-
-    // The post's action buttons (like, repost...) under the big post
     const main = document.getElementById("thread-main");
     main.innerHTML = postHTML(post);
     main.querySelector(".post-header").remove();
@@ -372,9 +341,6 @@ async function showThread(postId) {
         }
     });
 }
-
-// ---------------- Sign up / Log in / Onboarding ----------------
-
 function showSignup() {
     leftSidebar.style.display = "none";
     rightSidebar.style.display = "none";
@@ -437,8 +403,6 @@ function showLogin() {
         }
     });
 }
-
-// Save who is logged in (only the id, never the password) and open the app
 function logIn(user) {
     currentUser = user;
     localStorage.setItem("currentUserId", user.id);
@@ -505,9 +469,6 @@ async function onBoard() {
         }
     });
 }
-
-// ---------------- Explore / Search ----------------
-
 async function showExplore() {
     const query = new URLSearchParams(location.hash.split("?")[1] || "").get("q") || "";
     view.innerHTML = `<h2>Explore</h2><p class="head">What's happening</p>
@@ -560,8 +521,6 @@ function setupSearch() {
         if (event.key === "Enter") performSearch();
     });
 }
-
-// Right sidebar: search box and trends
 document.getElementById("side-search").addEventListener("keydown", function (event) {
     if (event.key === "Enter" && event.target.value.trim() !== "") {
         location.hash = "#/explore?q=" + encodeURIComponent(event.target.value.trim());
@@ -577,9 +536,6 @@ async function loadSideTrends() {
     });
     document.getElementById("side-trends").innerHTML = html || "<p>No trends yet</p>";
 }
-
-// ---------------- Notifications ----------------
-
 async function showNotifications() {
     view.innerHTML = `<h2>Notifications</h2><p class="head">All</p><div id="notification-list"></div>`;
     const data = await api("GET", "/notifications");
@@ -602,9 +558,6 @@ async function showNotifications() {
     document.getElementById("notification-list").innerHTML =
         html || '<div class="notification"><strong>Nothing yet</strong><p>Likes, reposts, follows and replies will show up here.</p></div>';
 }
-
-// ---------------- Bookmarks ----------------
-
 async function showBookmarks() {
     view.innerHTML = `<div class="bookmarks-page"><h2>Bookmarks</h2><div id="bookmark-list"></div></div>`;
     const list = document.getElementById("bookmark-list");
@@ -612,9 +565,6 @@ async function showBookmarks() {
     showPosts(list, data.posts, "No bookmarked posts yet.");
     setupPostActions(list, showBookmarks); // un-bookmarking refreshes the list
 }
-
-// ---------------- Profile ----------------
-
 async function showProfile(handle) {
     let user;
     try {
@@ -709,9 +659,6 @@ function setupEditProfile(user) {
         });
     });
 }
-
-// ---------------- Log out ----------------
-
 document.getElementById("logout").addEventListener("click", function () {
     localStorage.removeItem("currentUserId");
     currentUser = null;
