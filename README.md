@@ -28,6 +28,8 @@ backend/
   routes/            URL → controller function
   controllers/       the logic for each endpoint
 ```
+## use of AI
+AI tools were used to help debug the backend and help it connect with the frontend 
 
 ## API
 Logged-in requests send the header `x-user-id: <id>`.
