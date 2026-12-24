@@ -1,0 +1,14 @@
+{
+  "name": "x-clone-backend",
+  "version": "1.0.0",
+  "description": "Express backend for the X clone (Stage 2: REST APIs + basic auth, in-memory store)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0"
+  }
+}

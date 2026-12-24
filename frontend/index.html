@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter</title>
+    <link rel="stylesheet" href="style.css">
+</head> 
+<body>
+    <h1> X clone </h1>
+    <div class="app">
+                                     
+  <header class="left" id="leftsidebar">
+    <nav class="nav">
+      <a href="#/home" class="nav-item"><span class="icon">🏠</span><span class="label">Home</span></a>
+      <a href="#/explore" class="nav-item"><span class="icon">🔍</span><span class="label">Explore</span></a>
+      <a href="#/notifications" class="nav-item"><span class="icon">🔔</span><span class="label">Notifications</span></a>
+      <a href="#/grok" class="nav-item"><span class="icon">✦</span><span class="label">Grok</span></a>
+      <a href="#/bookmarks" class="nav-item"><span class="icon">🔖</span><span class="label">Bookmarks</span></a>
+      <a href="#/profile/me" class="nav-item"><span class="icon">👤</span><span class="label">Profile</span></a>
+      <button id="logout"> Log out</button>
+    </nav>
+
+    <button class="post-btn">Post</button>
+
+    <div class="user-pill">
+      <div class="avatar" id="pill-avatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="pill-name"></div>
+        <div class="user-handle" id="pill-handle"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="center">
+    <div id="view">
+      <h2>Home</h2>
+      <div class="composer">
+    <textarea id="post-text" maxlength="280" placeholder="What's happening?"></textarea>
+
+    <div class="composer-bottom">
+        <span id="char-count">0 / 280</span>
+        <button id="post-button">Post</button>
+    </div>
+</div>
+      <div class="feed-tabs">
+        <button id="for-you-tab" class="feed-tab-active"> For you</button>
+        <button id="following-tab" class="feed-tab"> Following </button>
+      </div>
+
+      <div id="posts-container"></div>
+    </div>
+  </main>
+
+  <aside class="right" id="rightsidebar">
+    <input class="search" id="side-search" type="text" placeholder="Search">
+
+    <section class="card">
+      <h3>Today's News</h3>
+      <p> The Stock Market has heavily crashed</p>
+    </section>
+
+    <section class="card">
+      <h3>What's happening</h3>
+      <div id="side-trends"><p>Loading…</p></div>
+    </section>
+  </aside>
+
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
